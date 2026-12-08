@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://brsj06kr5vblq"]
+
+[ext_resource type="PackedScene" uid="uid://dpnd5wjihjhl" path="res://Player/character_body_2d.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://b1epdk3b3fsjd" path="res://game.gd" id="1_e2o6t"]
+[ext_resource type="Script" uid="uid://bi5gg3bafoy13" path="res://gc_1.gd" id="3_fc0e3"]
+[ext_resource type="Texture2D" uid="uid://cbmio0n434lxm" path="res://assets/gamble-circle.png" id="3_feb5d"]
+[ext_resource type="Script" uid="uid://gvjyibfmy05w" path="res://bp_1.gd" id="5_7jktm"]
+[ext_resource type="Script" uid="uid://r6r81jks2o1" path="res://bp_2.gd" id="6_ryrav"]
+[ext_resource type="AudioStream" uid="uid://bef5q1nauspvi" path="res://assets/music.ogg" id="7_eow3j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7jktm"]
+size = Vector2(126, 136)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ryrav"]
+size = Vector2(67, 71)
+
+[sub_resource type="Gradient" id="Gradient_80nbo"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_84upj"]
+gradient = SubResource("Gradient_80nbo")
+
+[node name="Game" type="Node2D" unique_id=380450741]
+script = ExtResource("1_e2o6t")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=210175880]
+offset_left = -70.0
+offset_top = -7.0
+offset_right = -30.0
+offset_bottom = 33.0
+scale = Vector2(30.570002, 16.474594)
+color = Color(0.5121045, 0.99999994, 0.56768185, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1363672428]
+offset_left = 1151.0
+offset_top = 209.0
+offset_right = 1191.0
+offset_bottom = 249.0
+scale = Vector2(3.345157, 2.2708035)
+color = Color(0.99627095, 0.49597794, 0.36233506, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=212213709]
+offset_left = 1286.0
+offset_top = 17.000015
+offset_right = 1326.0
+offset_bottom = 57.000015
+scale = Vector2(22.065157, 12.510804)
+color = Color(0.5921569, 0.49411765, 0.36078432, 1)
+
+[node name="Player" parent="." unique_id=161736998 instance=ExtResource("1_80nbo")]
+z_index = 10
+position = Vector2(95, 279)
+
+[node name="gc1" type="Area2D" parent="." unique_id=1035790032]
+unique_name_in_owner = true
+script = ExtResource("3_fc0e3")
+
+[node name="gcspr" type="Sprite2D" parent="gc1" unique_id=675323812]
+position = Vector2(1724, 267)
+texture = ExtResource("3_feb5d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="gc1" unique_id=500195712]
+position = Vector2(1728, 264)
+shape = SubResource("RectangleShape2D_7jktm")
+
+[node name="bp1" type="Area2D" parent="." unique_id=1373455755]
+unique_name_in_owner = true
+script = ExtResource("5_7jktm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bp1" unique_id=1678906265]
+position = Vector2(318.5, 265.5)
+shape = SubResource("RectangleShape2D_ryrav")
+
+[node name="bpspr" type="Sprite2D" parent="bp1" unique_id=800064505]
+position = Vector2(317, 265)
+texture = SubResource("GradientTexture2D_84upj")
+
+[node name="bp2" type="Area2D" parent="." unique_id=1866113052]
+unique_name_in_owner = true
+script = ExtResource("6_ryrav")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bp2" unique_id=1074226492]
+position = Vector2(586, 261)
+shape = SubResource("RectangleShape2D_ryrav")
+
+[node name="bpspr" type="Sprite2D" parent="bp2" unique_id=2067648077]
+position = Vector2(589, 260)
+texture = SubResource("GradientTexture2D_84upj")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1561281305]
+stream = ExtResource("7_eow3j")
+autoplay = true

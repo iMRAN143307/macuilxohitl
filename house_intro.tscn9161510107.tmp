@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bp1e8wx7niug6"]
+
+[ext_resource type="Texture2D" uid="uid://6jwkukph4nai" path="res://Macuilxochitl, God of gambling (yes, really)/Macuilxochitl_BGoff.png" id="1_1ppdp"]
+[ext_resource type="Script" uid="uid://ckyfeovobpfsp" path="res://GodOfGambling_Dialog.gd" id="2_bieht"]
+
+[node name="House_Intro" type="Node2D" unique_id=618194915]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=156959653]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(29.319998, 16.520002)
+color = Color(0.62352943, 0.8627451, 0.9607843, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1659745648]
+position = Vector2(209, 468)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_1ppdp")
+script = ExtResource("2_bieht")
